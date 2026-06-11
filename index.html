@@ -11,10 +11,30 @@
             padding: 40px;
             max-width: 800px;
             margin: 0 auto;
+            position: relative; /* Permet de positionner le bouton par rapport au corps du site */
         }
         h1 {
             border-bottom: 2px solid #0000ee;
             padding-bottom: 10px;
+            margin-top: 40px; /* Laisse un peu d'espace pour le bouton en haut */
+        }
+        /* Style rétro pour le bouton Archives en haut à gauche */
+        .btn-archives {
+            position: absolute;
+            top: 10px;
+            left: 40px;
+            background-color: #ffffff;
+            color: #0000ee;
+            border: 1px solid #0000ee;
+            padding: 5px 15px;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .btn-archives:hover {
+            background-color: #0000ee;
+            color: #ffffff;
         }
         .hidden-text {
             color: #ffffff; /* Blanc sur blanc : invisible à l'œil nu ! */
@@ -33,6 +53,8 @@
 </head>
 <body>
 
+    <button class="btn-archives" onclick="demanderMotDePasse()">[ Archives ]</button>
+
     <h1>[Awaiting connection from Terminal 0...]</h1>
     
     <p>Welcome to the official digital directory of <strong>Brunel TV Repair</strong>.</p>
@@ -47,6 +69,25 @@
     <p>© 2004 Brunel TV Repair - All Rights Reserved. Last server connection: October 14, 2004.</p>
 
     <p class="hidden-text">Arthur? Are you still down there? Check the master tape.</p>
+
+    <script>
+        function demanderMotDePasse() {
+            var motDePasseSaisi = prompt("ENTER ACCESS CODE FOR /ARCHIVES :");
+            
+            // Le mot de passe que le joueur obtiendra en traduisant le morse
+            var motDePasseCorrect = "ARTHUR IS LOST";
+
+            if (motDePasseSaisi !== null) {
+                // Nettoie les espaces et passe en majuscules pour éviter les erreurs bêtes de frappe
+                if (motDePasseSaisi.toUpperCase().trim() === motDePasseCorrect) {
+                    alert("Access granted. Redirecting to archives...");
+                    window.location.href = "archives.html";
+                } else {
+                    alert("ERROR: Invalid access code. Signal lost.");
+                }
+            }
+        }
+    </script>
 
 </body>
 </html>
